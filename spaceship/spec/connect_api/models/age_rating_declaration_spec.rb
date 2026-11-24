@@ -66,6 +66,13 @@ describe Spaceship::ConnectAPI::AgeRatingDeclaration do
                          ])
     end
 
+    it "#map_value_from_itc converts boolean values for sharedLocation and datingAndRelationships" do
+      expect(Spaceship::ConnectAPI::AgeRatingDeclaration.map_value_from_itc("sharedLocation", 0)).to eq(false)
+      expect(Spaceship::ConnectAPI::AgeRatingDeclaration.map_value_from_itc("sharedLocation", 1)).to eq(true)
+      expect(Spaceship::ConnectAPI::AgeRatingDeclaration.map_value_from_itc("datingAndRelationships", 0)).to eq(false)
+      expect(Spaceship::ConnectAPI::AgeRatingDeclaration.map_value_from_itc("datingAndRelationships", 1)).to eq(true)
+    end
+
     it "#map_value_from_itc" do
       values = from_itc.map do |key, value|
         key = Spaceship::ConnectAPI::AgeRatingDeclaration.map_key_from_itc(key)

@@ -22,6 +22,8 @@ module Spaceship
       attr_accessor :gambling
       attr_accessor :seventeen_plus
       attr_accessor :unrestricted_web_access
+      attr_accessor :shared_location
+      attr_accessor :dating_and_relationships
 
       # KidsAge
       attr_accessor :kids_age_band
@@ -54,6 +56,8 @@ module Spaceship
         "horrorOrFearThemes" => "horror_or_fear_themes",
         "matureOrSuggestiveThemes" => "mature_or_suggestive_themes",
         "unrestrictedWebAccess" => "unrestricted_web_access",
+        "sharedLocation" => "shared_location",
+        "datingAndRelationships" => "dating_and_relationships",
         "violenceCartoonOrFantasy" => "violence_cartoon_or_fantasy",
         "violenceRealisticProlongedGraphicOrSadistic" => "violence_realistic_prolonged_graphic_or_sadistic",
         "violenceRealistic" => "violence_realistic",
@@ -122,7 +126,7 @@ module Spaceship
       end
 
       def self.map_value_from_itc(key, value)
-        if ["gamblingAndContests", "unrestrictedWebAccess"].include?(key)
+        if ["gamblingAndContests", "unrestrictedWebAccess", "sharedLocation", "datingAndRelationships"].include?(key)
           new_value = LEGACY_BOOLEAN_VALUE_ITC_MAP[value]
           return value if new_value.nil?
           return new_value
